@@ -1,4 +1,4 @@
-# Fashion-MNIST Image Classification: From Simple Models to Deep Learning
+# Fashion-MNIST Image Classification
 
 This project compares multiple machine learning models on the Fashion-MNIST image classification task
 to understand how model complexity and architecture affect performance.
