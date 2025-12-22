@@ -44,20 +44,47 @@ Deeper layers combine these features into higher-level representations. CNNs are
 
 ---
 
-## Training and Evaluation Workflow
+## Training and Evaluation Workflow (MLP + CNN)
 
 Both the MLP and CNN follow the same training pipeline:
 
-1. Define the model architecture.
-2. Define reusable functions for training, evaluation, and saving model checkpoints.
-3. Load and prepare the data using training, validation, and test splits.
-4. Train the model over multiple epochs using the training set.
-5. Monitor validation performance to select the best model.
-6. Save the best-performing model based on validation accuracy.
-7. Evaluate the final model on the test set.
-8. Report accuracy and confusion matrices for training, validation, and test sets.
+1. Define the model architecture
+   - MLP: fully connected layers
+   - CNN: convolution layers + fully connected layers
+   This defines how the network processes an image and what kinds of patterns it can learn.
 
-This workflow ensures proper generalization and prevents test data leakage.
+2. Write a training function
+   Runs the learning process on batches of training images:
+   - forward pass (make predictions)
+   - compute loss (how wrong the predictions are)
+   - backpropagation + optimizer step (update weights to reduce loss)
+
+3. Write an evaluation/testing function
+   Evaluates the model without updating weights:
+   - computes accuracy
+   - creates a confusion matrix (shows which classes are most often mixed up)
+
+4. Write a model-saving function
+   Saves the model checkpoint (weights) to a `.pt` file when validation performance improves.
+   This keeps the best version of the model during training.
+
+5. Load and prepare data
+   Load Fashion-MNIST and create **train / validation / test** splits, then feed data in batches using DataLoaders.
+
+6. Train in an epoch loop
+   For each epoch:
+   - train on the training set
+   - evaluate on the validation set
+   - save the model if validation accuracy improves
+
+7. Evaluate the best saved model on the test set
+   After training, reload the best checkpoint and evaluate once on the test set to estimate real-world performance.
+
+8. Report results for all splits
+   Display accuracy and confusion matrices for **train, validation, and test** sets to understand both overall performance and error patterns.
+
+This workflow helps prevent **test-set leakage** and makes performance comparisons fair.
+
 
 ---
 
